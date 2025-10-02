@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad de Córdoba - unicordoba</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables y reset */
+        :root {
+            --primary-color: #a0ce4e;
+            --secondary-color: #00851e;
+            --dark-color: #000000;
+            --light-color: #ffffff;
+            --gray-light: rgba(0,0,0,0.03);
+            --gray-medium: #eae9e9;
+            --orange: #ff6600;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        .top-header {
+            background-color: var(--light-color);
+            border-bottom: 1px solid var(--gray-medium);
+            padding: 5px 0;
+            font-size: 14px;
+        }
+        
+        .top-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-menu ul {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .top-menu li {
+            margin-right: 15px;
+            position: relative;
+        }
+        
+        .top-menu li:not(:last-child)::after {
+            content: "|";
+            margin-left: 15px;
+            color: var(--gray-medium);
+        }
+        
+        .social-icons {
+            display: flex;
+        }
+        
+        .social-icons a {
+            margin-left: 10px;
+            color: var(--dark-color);
+            font-size: 16px;
+        }
+        
+        .main-header {
+            padding: 15px 0;
+        }
+        
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo img {
+            max-height: 75px;
+            width: auto;
+        }
+        
+        .main-menu ul {
+            display: flex;
+        }
+        
+        .main-menu li {
+            margin-left: 20px;
+            position: relative;
+        }
+        
+        .main-menu a {
+            font-weight: bold;
+            color: var(--dark-color);
+            transition: color 0.3s;
+        }
+        
+        .main-menu a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Slider */
+        .slider {
+            height: 400px;
+            background-color: var(--gray-light);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slider-content {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://www.unicordoba.edu.co/wp-content/uploads/2025/04/Slide-EnLaU.png');
+            background-size: cover;
+            background-position: center;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-color);
+            text-align: center;
+        }
+        
+        .slider-text {
+            max-width: 600px;
+            padding: 20px;
+        }
+        
+        .slider-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .slider-text p {
+            font-size: 1.2rem;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--gray-light);
+            padding: 30px 0;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 15px;
+            margin: 10px;
+        }
+        
+        .stat-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-text {
+            font-size: 16px;
+            color: var(--dark-color);
+        }
+        
+        /* News Section */
+        .news-section {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .news-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .news-main {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .news-sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .news-item {
+            margin-bottom: 20px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .news-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .news-content {
+            padding: 15px;
+        }
+        
+        .news-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .news-excerpt {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        /* Events Section */
+        .events-section {
+            background-color: var(--gray-light);
+            padding: 40px 0;
+        }
+        
+        .events-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .event-item {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .event-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .event-content {
+            padding: 15px;
+        }
+        
+        .event-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* Radio Section */
+        .radio-section {
+            background-color: rgba(0,0,0,0.73);
+            background-image: url('https://www.unicordoba.edu.co/wp-content/uploads/2024/04/Franja-unicordoba-estereo-website.png');
+            background-size: cover;
+            background-position: center;
+            padding: 40px 0;
+            color: var(--light-color);
+        }
+        
+        .radio-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .radio-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .radio-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .radio-player {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 5px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--gray-light);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: var(--dark-color);
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            border-top: 1px solid var(--gray-medium);
+            padding-top: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-header .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .social-icons {
+                margin-top: 10px;
+            }
+            
+            .main-header .container {
+                flex-direction: column;
+            }
+            
+            .main-menu ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            
+            .main-menu li {
+                margin: 5px 10px;
+            }
+            
+            .slider {
+                height: 300px;
+            }
+            
+            .slider-text h2 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+            
+            .stat-item {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="container">
+            <nav class="top-menu">
+                <ul>
+                    <li><a href="#">Aspirantes</a></li>
+                    <li><a href="#">Estudiantes</a></li>
+                    <li><a href="#">Egresados</a></li>
+                    <li><a href="#">Docentes</a></li>
+                    <li><a href="#">Administrativos</a></li>
+                    <li><a href="#">Bienestar</a></li>
+                    <li><a href="#">Campus Virtual</a></li>
+                    <li><a href="#">Academusoft</a></li>
+                    <li><a href="#">Centro de Idiomas</a></li>
+                    <li><a href="#">Biblioteca</a></li>
+                    <li><a href="#">Pagos en línea</a></li>
+                    <li><a href="#">Gov.co</a></li>
+                    <li><a href="#">Transparencia</a></li>
+                </ul>
+            </nav>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="#">
+                    <img src="https://www.unicordoba.edu.co/wp-content/uploads/2025/10/unicordoba_logo1.png" alt="Universidad de Córdoba Logo">
+                </a>
+            </div>
+            <nav class="main-menu">
+                <ul>
+                    <li><a href="#">INSTITUCIONAL</a></li>
+                    <li><a href="#">ACADEMIA</a></li>
+                    <li><a href="#">INVESTIGACIÓN</a></li>
+                    <li><a href="#">EXTENSIÓN</a></li>
+                    <li><a href="#">ADMISIONES</a></li>
+                    <li><a href="#">INTERNACIONALIZACIÓN</a></li>
+                    <li><a href="#"><i class="fas fa-search"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Slider -->
+    <section class="slider">
+        <div class="slider-content">
+            <div class="slider-text">
+                <h2>Edición 45</h2>
+                <p>Revista institucional de la Universidad de Córdoba</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-number">15</div>
+                    <div class="stat-text">Programas con acreditación alta calidad</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="stat-number">2</div>
+                    <div class="stat-text">Programas con acreditación internacional</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-address-card"></i>
+                    </div>
+                    <div class="stat-number">14,669</div>
+                    <div class="stat-text">Total estudiantes matriculados</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-house-user"></i>
+                    </div>
+                    <div class="stat-number">2023</div>
+                    <div class="stat-text">Acreditación Alta Calidad renovación</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="stat-text">Consulta Nuestras<br>Estadísticas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- News Section -->
+    <section class="news-section">
+        <div class="container">
+            <h2 class="section-title">Noticias</h2>
+            <div class="news-container">
+                <div class="news-main">
+                    <div class="news-item">
+                        <div class="news-image" style="background-image: url('https://www.unicordoba.edu.co/wp-content/uploads/2025/10/deivis-lujan-conasiue-2025-c.png');"></div>
+                        <div class="news-content">
+                            <h3 class="news-title">Unicórdoba impulsa el relevo generacional en el CONASIE 2025: "La ciencia y los jóvenes son el motor del país"</h3>
+                            <p class="news-excerpt">La Universidad de Córdoba participa activamente en el Congreso Nacional de Estudiantes de Ingeniería.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-sidebar">
+                    <div class="news-item">
+                        <div class="news-image" style="background-image: url('https://www.unicordoba.edu.co/wp-content/uploads/2025/10/geo-5-1.jpg');"></div>
+                        <div class="news-content">
+                            <h3 class="news-title">Profesor de la Universidad de Córdoba expone en Panamá avances en geotecnologías aplicadas a la gestión ambiental</h3>
+                        </div>
+                    </div>
+                    <div class="news-item">
+                        <div class="news-image" style="background-image: url('https://www.unicordoba.edu.co/wp-content/uploads/2025/10/bilig-paz1-scaled.jpg');"></div>
+                        <div class="news-content">
+                            <h3 class="news-title">Bilingüismo para la Paz debe convertirse en un modelo para el país: rector Jairo Torres</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Events Section -->
+    <section class="events-section">
+        <div class="container">
+            <h2 class="section-title">Eventos</h2>
+            <div class="events-container">
+                <div class="event-item">
+                    <div class="event-image" style="background-image: url('https://www.unicordoba.edu.co/wp-content/uploads/2025/07/evento-gestionuniversitria.jpeg');"></div>
+                    <div class="event-content">
+                        <h3 class="event-title">Encuentro de Gestión Universitaria</h3>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-image" style="background-image: url('https://www.unicordoba.edu.co/wp-content/uploads/2025/06/Imagen-Conasie-2025.jpeg');"></div>
+                    <div class="event-content">
+                        <h3 class="event-title">CONASIE 2025</h3>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-image" style="background-image: url('https://www.unicordoba.edu.co/wp-content/uploads/2025/09/2026-CENTRO-IDIOMAS-SABATINOS-I-Monteria-Ingles.png');"></div>
+                    <div class="event-content">
+                        <h3 class="event-title">Centro de Idiomas - Cursos Sabatinos</h3>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-image" style="background-image: url('https://www.unicordoba.edu.co/wp-content/uploads/2025/09/Servicio-de-Ambulancia-y-Primeros-Auxilios.png');"></div>
+                    <div class="event-content">
+                        <h3 class="event-title">Servicio de Ambulancia y Primeros Auxilios</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Radio Section -->
+    <section class="radio-section">
+        <div class="container">
+            <div class="radio-container">
+                <div class="radio-info">
+                    <h2 class="radio-title">Unicórdoba Estéreo</h2>
+                    <p>La emisora de la Universidad de Córdoba. Transmitiendo desde el corazón de Montería.</p>
+                </div>
+                <div class="radio-player">
+                    <p>Reproductor de radio en vivo</p>
+                    <p>Señal en Vivo - Unicórdoba Estéreo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3 class="footer-title">Enlaces Académicos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Pregrado</a></li>
+                        <li><a href="#">Postgrado</a></li>
+                        <li><a href="#">Campus virtual</a></li>
+                        <li><a href="#">Repositorio</a></li>
+                        <li><a href="#">Bienestar universitario</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Servicios</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Mesa de ayuda</a></li>
+                        <li><a href="#">ORFEO</a></li>
+                        <li><a href="#">SIGEC</a></li>
+                        <li><a href="#">PQRSyD</a></li>
+                        <li><a href="#">Transparencia</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Recursos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Comunicaciones</a></li>
+                        <li><a href="#">Glosario</a></li>
+                        <li><a href="#">Bibliotecas</a></li>
+                        <li><a href="#">Revistas</a></li>
+                        <li><a href="#">Laboratorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-title">Información</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contratación</a></li>
+                        <li><a href="#">Planeación</a></li>
+                        <li><a href="#">Servicios TIC</a></li>
+                        <li><a href="#">Internacionalización</a></li>
+                        <li><a href="#">Información financiera</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Carrera 6 No. 77- 305 Montería - Córdoba, Colombia | Código Postal: 230002 | PBX: 57-6047862396 | Nit: 891080031-3</p>
+                <p>contacto@correo.unicordoba.edu.co - Línea Anticorrupción: +57 604-7862396 extensión 1030</p>
+                <p>La Universidad de Córdoba es una Institución de educación superior sujeta a inspección y vigilancia por el Ministerio de Educación Nacional.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
